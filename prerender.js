@@ -111,7 +111,8 @@ function buildNoteHead({ title, description, slug, date, unlisted }) {
     `<link rel="canonical" href="${url}" />`,
     `<link rel="describedby" href="/llms.txt" />`,
   ];
-  // Unlisted notes get no .md twin: it couldn't carry noindex.
+  // Unlisted notes still get a .md file, but it isn't linked from here (or
+  // llms.txt): a crawler following the link would index it, since .md can't carry noindex.
   if (unlisted) tags.push(`<meta name="robots" content="noindex, follow" />`);
   else tags.push(`<link rel="alternate" type="text/markdown" href="${noteMarkdownUrl(SITE_URL, slug)}" />`);
   tags.push(
@@ -264,7 +265,7 @@ async function prerender() {
     const slugDir = path.join(notesDir, note.slug);
     fs.mkdirSync(slugDir, { recursive: true });
     fs.writeFileSync(path.join(slugDir, 'index.html'), html);
-    if (!note.unlisted) fs.writeFileSync(path.join(notesDir, `${note.slug}.md`), buildNoteMarkdown(note, SITE_URL));
+    fs.writeFileSync(path.join(notesDir, `${note.slug}.md`), buildNoteMarkdown(note, SITE_URL));
     console.log(`  /notes/${note.slug}${note.unlisted ? ' (unlisted, noindex)' : ''}`);
   }
 

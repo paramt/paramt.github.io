@@ -6,7 +6,7 @@ Follows the llms.txt spec v2.1 (https://llmstxt.org). All of it is generated at 
 |---|---|
 | `dist/llms.txt` | H1 name, blockquote + bio, social links, then `## Notes` (every **listed** note, linking to its `.md`), `## Projects` (from `src/data/projects.js`), `## Pages` |
 | `dist/llms-full.txt` | `llms.txt` followed by the full markdown of every listed note. Not part of the spec, but a common convention |
-| `dist/notes/<slug>.md` | Clean markdown of each listed note. The spec says to append `.md` to the page URL. Canonical note URLs have no trailing slash (`/notes/<slug>`), so it's `<slug>.md`, not `<slug>/index.md` (that form is for URLs ending in `/`) |
+| `dist/notes/<slug>.md` | Clean markdown of every note, listed or not. The spec says to append `.md` to the page URL. Canonical note URLs have no trailing slash (`/notes/<slug>`), so it's `<slug>.md`, not `<slug>/index.md` (that form is for URLs ending in `/`) |
 
 ## Where the data comes from
 
@@ -15,7 +15,7 @@ Follows the llms.txt spec v2.1 (https://llmstxt.org). All of it is generated at 
 
 ## Unlisted notes
 
-Unlisted notes get **no** `.md` file and no `rel="alternate"` link, and are left out of both txt files. A raw `.md` can't carry `noindex`, so emitting one would undo the unlisted guarantee.
+Unlisted notes **do** get a `.md` file (an agent guessing `<page>.md` gets content instead of a 404), but nothing links to it: they're left out of both txt files and their HTML page has no `rel="alternate"` link. That matters because a raw `.md` can't carry `noindex`, so a crawler that found the `.md` via a link would index it. Reaching it means guessing the URL, the same as reaching the HTML page with no backlink. Param decided (2026-12) that the residual risk is fine.
 
 ## Discovery links
 
