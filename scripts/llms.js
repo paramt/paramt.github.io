@@ -2,8 +2,8 @@
 // HTML pages are rendered from, so it can't drift from the site:
 //   /llms.txt                 index: name, bio, links to every listed note (as .md)
 //   /llms-full.txt            llms.txt + the full markdown of every listed note
-//   /notes/<slug>/index.md    clean markdown of each note (spec: URLs without a
-//                             file name get index.md appended)
+//   /notes/<slug>.md          clean markdown of each note (spec: page URL + .md;
+//                             the canonical URL has no trailing slash)
 // Called from prerender.js. See .claude/docs/llms-txt.md.
 
 const WIDGET_BLOCK_RE = /^(`{3,}|~{3,})widget[ \t]+([\w-]+)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm;
@@ -55,7 +55,7 @@ function noteUrl(siteUrl, slug) {
 }
 
 export function noteMarkdownUrl(siteUrl, slug) {
-  return `${noteUrl(siteUrl, slug)}/index.md`;
+  return `${noteUrl(siteUrl, slug)}.md`;
 }
 
 // Skips fenced code so e.g. Python comments aren't turned into "## comment".
