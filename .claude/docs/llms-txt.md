@@ -6,7 +6,7 @@ Follows the llms.txt spec v2.1 (https://llmstxt.org). All of it is generated at 
 |---|---|
 | `dist/llms.txt` | H1 name, blockquote + bio, social links, then `## Notes` (every **listed** note, linking to its `.md`), `## Projects` (from `src/data/projects.js`), `## Pages` |
 | `dist/llms-full.txt` | `llms.txt` followed by the full markdown of every listed note. Not part of the spec, but a common convention |
-| `dist/notes/<slug>/index.md` | Clean markdown of each listed note. The spec says URLs without a file name get `index.md` appended |
+| `dist/notes/<slug>.md` | Clean markdown of each listed note. The spec says to append `.md` to the page URL. Canonical note URLs have no trailing slash (`/notes/<slug>`), so it's `<slug>.md`, not `<slug>/index.md` (that form is for URLs ending in `/`) |
 
 ## Where the data comes from
 
@@ -19,7 +19,7 @@ Unlisted notes get **no** `.md` file and no `rel="alternate"` link, and are left
 
 ## Discovery links
 
-Per the spec: every page has `<link rel="describedby" href="/llms.txt">` (`index.html` statically; `buildPageHead`/`buildNoteHead` in `prerender.js`), and listed note pages have `<link rel="alternate" type="text/markdown" href=".../index.md">`.
+Per the spec: every page has `<link rel="describedby" href="/llms.txt">` (`index.html` statically; `buildPageHead`/`buildNoteHead` in `prerender.js`), and listed note pages have `<link rel="alternate" type="text/markdown" href="/notes/<slug>.md">`.
 
 ## Why this lives in the site repo, not paramt/notes
 

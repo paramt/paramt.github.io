@@ -264,7 +264,7 @@ async function prerender() {
     const slugDir = path.join(notesDir, note.slug);
     fs.mkdirSync(slugDir, { recursive: true });
     fs.writeFileSync(path.join(slugDir, 'index.html'), html);
-    if (!note.unlisted) fs.writeFileSync(path.join(slugDir, 'index.md'), buildNoteMarkdown(note, SITE_URL));
+    if (!note.unlisted) fs.writeFileSync(path.join(notesDir, `${note.slug}.md`), buildNoteMarkdown(note, SITE_URL));
     console.log(`  /notes/${note.slug}${note.unlisted ? ' (unlisted, noindex)' : ''}`);
   }
 
