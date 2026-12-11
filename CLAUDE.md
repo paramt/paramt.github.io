@@ -105,3 +105,4 @@ The archive lives at `/notes/archive` as an unlisted note (`src/data/notes/archi
 | Hero Polaroid (localStorage, SSR) | `.claude/docs/hero.md` |
 | Notes & SEO Prerender (pipeline, SSR, gotchas) | `.claude/docs/notes.md` |
 | Note widgets (```` ```widget ```` blocks, registry) | `.claude/docs/note-widgets.md` |
+| llms.txt, llms-full.txt, per-note `.md` | `.claude/docs/llms-txt.md` |
