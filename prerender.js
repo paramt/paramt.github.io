@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { extractHeroBio, buildNoteMarkdown, noteMarkdownUrl, buildLlmsTxt, buildLlmsFullTxt } from './scripts/llms.js';
+import { projects } from './src/data/projects.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distClient = path.resolve(__dirname, 'dist');
@@ -47,6 +49,7 @@ function buildPageHead({ title, description, url }) {
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<link rel="describedby" href="/llms.txt" />`,
   ].join('\n    ');
 }
 
@@ -106,8 +109,11 @@ function buildNoteHead({ title, description, slug, date, unlisted }) {
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(desc)}" />`,
     `<link rel="canonical" href="${url}" />`,
+    `<link rel="describedby" href="/llms.txt" />`,
   ];
+  // Unlisted notes get no .md twin: it couldn't carry noindex.
   if (unlisted) tags.push(`<meta name="robots" content="noindex, follow" />`);
+  else tags.push(`<link rel="alternate" type="text/markdown" href="${noteMarkdownUrl(SITE_URL, slug)}" />`);
   tags.push(
     `<meta property="og:type" content="article" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -199,7 +205,8 @@ async function prerender() {
 
   // --- Home ---
   const homeTemplate = fs.readFileSync(path.join(distClient, 'index.html'), 'utf-8');
-  let homeHtml = homeTemplate.replace('<div id="root"></div>', `<div id="root">${renderHome()}</div>`);
+  const homeBody = renderHome();
+  let homeHtml = homeTemplate.replace('<div id="root"></div>', `<div id="root">${homeBody}</div>`);
   try {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(distClient, '.vite/manifest.json'), 'utf-8')
@@ -257,12 +264,19 @@ async function prerender() {
     const slugDir = path.join(notesDir, note.slug);
     fs.mkdirSync(slugDir, { recursive: true });
     fs.writeFileSync(path.join(slugDir, 'index.html'), html);
+    if (!note.unlisted) fs.writeFileSync(path.join(slugDir, 'index.md'), buildNoteMarkdown(note, SITE_URL));
     console.log(`  /notes/${note.slug}${note.unlisted ? ' (unlisted, noindex)' : ''}`);
   }
 
   // --- Sitemap ---
   fs.writeFileSync(path.join(distClient, 'sitemap.xml'), buildSitemap(notes, tagGroups));
   console.log('  sitemap.xml');
+
+  // --- llms.txt (https://llmstxt.org) ---
+  const llmsTxt = buildLlmsTxt({ siteUrl: SITE_URL, bio: extractHeroBio(homeBody), notes, projects });
+  fs.writeFileSync(path.join(distClient, 'llms.txt'), llmsTxt);
+  fs.writeFileSync(path.join(distClient, 'llms-full.txt'), buildLlmsFullTxt({ llmsTxt, notes, siteUrl: SITE_URL }));
+  console.log('  llms.txt, llms-full.txt');
 
   // --- Cleanup ---
   // dist/notes.html is the raw template Vite emitted (multi-page input); the
