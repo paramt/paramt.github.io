@@ -20,7 +20,7 @@ Because the workflow can be triggered by a `notes` push, it checks out **both** 
 
 ## Pipeline
 
-Build order (`package.json`): `vite build` → `vite build --ssr src/entry-server.jsx --outDir dist-server` → `node prerender.js`. A single pass of `prerender.js` does **everything**: home, `/notes` listing, every `/notes/<slug>/index.html` (plus `dist/notes/<slug>.md` for listed notes), `dist/sitemap.xml`, and `dist/llms.txt`/`llms-full.txt` (see `llms-txt.md`). There is **no** separate `generate-notes-pages.js` — the SSR bundle is needed to render note bodies, so consolidating into prerender means `dist-server` is still available at that point (it's deleted at the end of prerender).
+Build order (`package.json`): `vite build` → `vite build --ssr src/entry-server.jsx --outDir dist-server` → `node prerender.js`. A single pass of `prerender.js` does **everything**: home, `/notes` listing, every `/notes/<slug>/index.html` (plus `dist/notes/<slug>.md` for every note), `dist/sitemap.xml`, and `dist/llms.txt`/`llms-full.txt` (see `llms-txt.md`). There is **no** separate `generate-notes-pages.js` — the SSR bundle is needed to render note bodies, so consolidating into prerender means `dist-server` is still available at that point (it's deleted at the end of prerender).
 
 ## Shared Loader (`src/data/notes-loader.js`)
 
