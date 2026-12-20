@@ -75,7 +75,7 @@ Unlisted notes behave like unlisted YouTube videos. The permalink works (the `in
 
 ## Heading Anchors
 
-`Notes.jsx` runs a custom `rehypeHeadingSlugs` plugin (before `rehypeKatex`, so heading text is read before KaTeX expands math into its verbose annotated markup) that assigns each `h1`/`h2` in note content a slug `id`, lowercased with non-alphanumeric runs collapsed to a single dash. IDs are unique document-wide; duplicate headings get `-1`, `-2`, ... suffixes (shared counter across h1 and h2, matching how `rehype-slug` works). Custom `h1`/`h2` renderers (`NoteH1`/`NoteH2`) prepend a `#` anchor (`.note-heading-anchor` in `index.css`) that's hidden until the heading is hovered/focused. `h3` and below are left untouched (no id, no anchor).
+`Notes.jsx` runs a custom `rehypeHeadingSlugs` plugin (before `rehypeKatex`, so heading text is read before KaTeX expands math into its verbose annotated markup) that assigns each `h1`/`h2` in note content a slug `id`, lowercased with non-alphanumeric runs collapsed to a single dash. IDs are unique document-wide; duplicate headings get `-1`, `-2`, ... suffixes (shared counter across h1 and h2, matching how `rehype-slug` works). Custom `h1`/`h2` renderers (`NoteH1`/`NoteH2`) prepend a `#` anchor (`.note-heading-anchor` in `index.css`) that's hidden until the heading is hovered/focused. The anchor hangs in the 24px left page padding, so it's `display: none` at `max-width: 600px` and on `hover: none` (touch) devices, where it would be clipped off-screen after a tap. `h3` and below are left untouched (no id, no anchor).
 
 ## Rich Rendering Mode (`rich: true`)
 
