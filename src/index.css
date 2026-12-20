@@ -1262,6 +1262,15 @@ html[data-theme="dark"] .note-fnhl:hover {
   text-decoration: underline;
 }
 
+/* The anchor hangs in the page's left padding (24px), which is too narrow for
+   "##" on phones, and touch devices have no real hover (a tap leaves :hover
+   stuck, so the anchor shows up clipped off-screen). Hide it there. */
+@media (max-width: 600px), (hover: none) {
+  .note-heading-anchor {
+    display: none;
+  }
+}
+
 .note-content a {
   color: var(--fg);
 }
